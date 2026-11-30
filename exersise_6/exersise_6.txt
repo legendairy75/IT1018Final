@@ -1,0 +1,52 @@
+DECLARE REAL prices[10]
+DECLARE REAL  highestPrice
+DECLARE REAL  lowestPrice
+DECLARE REAL  total
+DECLARE REAL  average 
+DECLARE INTEGER counter 
+
+total = 0
+
+// Get the 10 product prices
+FOR counter = 1 TO 10
+    OUTPUT "Enter price for product ", counter, ": "
+    INPUT prices[counter]
+
+    total = total + prices[counter]
+END FOR
+
+// Initialize highest and lowest prices
+highestPrice = prices[1]
+lowestPrice = prices[1]
+
+// Find highest and lowest prices
+FOR counter = 1 TO 10
+
+    IF prices[counter] > highestPrice THEN
+        highestPrice = prices[counter]
+    END IF
+
+    IF prices[counter] < lowestPrice THEN
+        lowestPrice = prices[counter]
+    END IF
+
+END FOR
+
+// Calculate average price
+average = total / 10
+
+// Display results
+OUTPUT "Highest price: $", highestPrice
+OUTPUT "Lowest price: $", lowestPrice
+OUTPUT "Average price: $", average
+
+// Display prices above average
+OUTPUT "Prices greater than the average:"
+
+FOR counter = 1 TO 10
+
+    IF prices[counter] > average THEN
+        OUTPUT "$", prices[counter]
+    END IF
+
+END FOR

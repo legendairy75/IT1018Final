@@ -1,0 +1,68 @@
+DECLARE STRING phrase
+DECLARE INTEGER characterCount
+DECLARE INTEGER wordCount
+DECLARE STRING cleanedPhrase
+DECLARE STRING reversedPhrase
+DECLARE INTEGER counter
+
+characterCount = 0
+wordCount = 0
+cleanedPhrase = ""
+reversedPhrase = ""
+
+// Get phrase from user
+OUTPUT "Enter a sentence or phrase: "
+INPUT phrase
+
+// Count characters excluding spaces
+FOR counter = 1 TO LENGTH(phrase)
+
+    IF phrase[counter] <> " " THEN
+        characterCount = characterCount + 1
+    END IF
+
+END FOR
+
+// Count words
+IF LENGTH(TRIM(phrase)) > 0 THEN
+
+    wordCount = 1
+
+    FOR counter = 1 TO LENGTH(phrase)
+
+        IF phrase[counter] = " " AND counter < LENGTH(phrase) AND phrase[counter + 1] <> " " THEN
+
+            wordCount = wordCount + 1
+
+        END IF
+
+    END FOR
+
+END IF
+
+// Remove spaces and punctuation and convert to lowercase
+FOR counter = 1 TO LENGTH(phrase)
+
+    IF IS_ALPHANUMERIC(phrase[counter]) THEN
+        cleanedPhrase = cleanedPhrase + LOWERCASE(phrase[counter])
+    END IF
+
+END FOR
+
+// Reverse the cleaned phrase
+FOR counter = LENGTH(cleanedPhrase) DOWNTO 1
+
+    reversedPhrase = reversedPhrase + cleanedPhrase[counter]
+
+END FOR
+
+// Display character and word counts
+OUTPUT "Characters (excluding spaces): ", characterCount
+OUTPUT "Number of words: ", wordCount
+
+// Check for palindrome
+IF cleanedPhrase = reversedPhrase THEN
+    OUTPUT "The phrase IS a palindrome."
+ELSE
+    OUTPUT "The phrase IS NOT a palindrome."
+END IF

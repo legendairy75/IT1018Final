@@ -1,0 +1,72 @@
+CLASS InventoryItem
+
+    PRIVATE STRING itemName
+    PRIVATE INTEGER quantity 
+    PRIVATE REAL price
+
+    // Constructor
+    CONSTRUCTOR InventoryItem(name, qty, itemPrice)
+
+        itemName = name
+        quantity = qty
+        price = itemPrice
+
+    END CONSTRUCTOR
+
+    // Getters
+    METHOD getItemName()
+        RETURN itemName
+    END METHOD
+
+    METHOD getQuantity()
+        RETURN quantity
+    END METHOD
+
+    METHOD getPrice()
+        RETURN price
+    END METHOD
+
+    // Setters
+    METHOD setQuantity(newQuantity)
+        quantity = newQuantity
+    END METHOD
+
+    // Calculate total inventory value
+    METHOD calculateValue()
+        RETURN quantity * price
+    END METHOD
+
+    // Display item information
+    METHOD displayItem()
+
+        OUTPUT "Item Name: ", itemName
+        OUTPUT "Quantity: ", quantity
+        OUTPUT "Price: $", price
+        OUTPUT "Total Value: $", calculateValue()
+
+    END METHOD
+
+END CLASS
+
+MODULE Main
+
+    // Create two InventoryItem objects
+    DECLARE InventoryItem item1
+    DECLARE InventoryItem item2
+
+    item1 = NEW InventoryItem("Keyboard", 10, 49.99)
+    item2 = NEW InventoryItem("Mouse", 20, 24.99)
+
+    // Display both items
+    OUTPUT "INITIAL INVENTORY"
+    item1.displayItem()
+    item2.displayItem()
+
+    // Change quantity of the first item
+    item1.setQuantity(15)
+
+    // Display updated item information
+    OUTPUT "UPDATED INVENTORY"
+    item1.displayItem()
+
+END MODULE

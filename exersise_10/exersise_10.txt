@@ -1,0 +1,96 @@
+MODULE Main
+
+    DECLARE INTEGER choice
+    DECLARE REAL area
+
+    REPEAT
+
+        OUTPUT "===== AREA CALCULATOR ====="
+        OUTPUT "(1) Calculate Circle Area"
+        OUTPUT "(2) Calculate Rectangle Area"
+        OUTPUT "(3) Calculate Triangle Area"
+        OUTPUT "(4) Exit"
+        OUTPUT "Enter your choice (1-4):"
+        INPUT choice
+
+        IF choice < 1 OR choice > 4 THEN
+
+            OUTPUT "Invalid choice. Please enter 1-4."
+
+        ELSE
+
+            SELECT CASE choice
+
+                CASE 1:
+                    area = CalculateCircleArea()
+                    OUTPUT "Circle Area: ", area
+
+                CASE 2:
+                    area = CalculateRectangleArea()
+                    OUTPUT "Rectangle Area: ", area
+
+                CASE 3:
+                    area = CalculateTriangleArea()
+                    OUTPUT "Triangle Area: ", area
+
+                CASE 4:
+                    OUTPUT "Exiting Area Calculator."
+
+            END SELECT
+
+        END IF
+
+END MODULE
+
+
+FUNCTION CalculateCircleArea()
+
+    DECLARE REAL radius
+    DECLARE REAL area
+
+    OUTPUT "Enter the radius of the circle:"
+    INPUT radius
+
+    area = 3.14159 * radius * radius
+
+    RETURN area
+
+END FUNCTION
+
+
+FUNCTION CalculateRectangleArea()
+
+    DECLARE REAL length 
+    DECLARE REAL width
+    DECLARE REAL area
+
+    OUTPUT "Enter the rectangle length:"
+    INPUT length
+
+    OUTPUT "Enter the rectangle width:"
+    INPUT width
+
+    area = length * width
+
+    RETURN area
+
+END FUNCTION
+
+
+FUNCTION CalculateTriangleArea()
+
+    DECLARE REAL base
+    DECLARE REAL height
+    DECLARE REAL area
+
+    OUTPUT "Enter the triangle base:"
+    INPUT base
+
+    OUTPUT "Enter the triangle height:"
+    INPUT height
+
+    area = (base * height) / 2
+
+    RETURN area
+
+END FUNCTION

@@ -1,0 +1,56 @@
+MODULE Main
+
+    DECLARE REAL loanAmount 
+    DECLARE REAL annualRate
+    DECLARE INTEGER numberOfYears
+    DECLARE REAL monthlyPayment
+
+    CALL GetLoanInformation(loanAmount, annualRate, numberOfYears)
+
+    SET monthlyPayment = CalculateMonthlyPayment(loanAmount, annualRate, numberOfYears)
+
+    CALL DisplayPayment(monthlyPayment)
+
+END MODULE
+
+
+MODULE GetLoanInformation(loanAmount, annualRate, numberOfYears)
+
+    OUTPUT "Enter the loan amount:"
+    INPUT loanAmount
+
+    OUTPUT "Enter the annual interest rate (percent):"
+    INPUT annualRate
+
+    OUTPUT "Enter the number of years:"
+    INPUT numberOfYears
+
+END MODULE
+
+
+FUNCTION CalculateMonthlyPayment(loanAmount, annualRate, numberOfYears)
+
+    DECLARE REAL monthlyRate
+    DECLARE INTEGER numberOfPayments
+    DECLARE REAL payment
+
+    monthlyRate = (annualRate / 100) / 12
+    numberOfPayments = numberOfYears * 12
+
+    IF monthlyRate = 0 THEN
+        payment = loanAmount / numberOfPayments
+    ELSE
+        payment = (loanAmount * monthlyRate) /
+                  (1 - (1 + monthlyRate) ^ (-numberOfPayments))
+    END IF
+
+    RETURN payment
+
+END FUNCTION
+
+
+MODULE DisplayPayment(monthlyPayment)
+
+    OUTPUT "Your monthly loan payment is: $", monthlyPayment
+
+END MODULE

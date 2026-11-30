@@ -1,0 +1,33 @@
+DECLARE STRING  studentName 
+DECLARE INTEGER totalStudents
+
+totalStudents = 0
+
+// Open the input file
+OPEN classlistFile "classlist.txt"
+
+// Create the output file
+OPEN rosterFile "roster.txt"
+
+// Write the roster header
+WRITE rosterFile = "Class Roster"
+
+// Read and process each student name
+WHILE NOT EOF(classlistFile)
+
+    READ classlistFile studentName
+
+    totalStudents = totalStudents + 1
+
+    studentName = UPPERCASE(studentName)
+
+    WRITE rosterFile studentName
+
+END WHILE
+
+// Close both files
+CLOSE classlistFile
+CLOSE rosterFile
+
+// Display total number of students
+OUTPUT "Total number of students: ", totalStudents

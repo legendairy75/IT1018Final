@@ -1,0 +1,15 @@
+DECLARE INTEGER courseNum
+
+OUTPUT "Enter an even valid course number (1000-9999):"
+INPUT courseNum
+
+WHILE courseNum < 1000 OR courseNum > 9999 OR courseNum MOD 2 <> 0
+
+    OUTPUT "Invalid course number."
+    OUTPUT "Please enter an even number between 1000 and 9999:"
+    INPUT courseNum
+
+END WHILE
+
+OUTPUT "Valid course number entered: ", courseNum
+OUTPUT "Course number accepted!"

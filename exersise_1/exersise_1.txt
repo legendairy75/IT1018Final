@@ -1,0 +1,19 @@
+DECLARE INTEGER numberOfItems 
+DECLARE REAL pricePerItem
+DECLARE REAL subtotal
+DECLARE REAL salesTax
+DECLARE REAL total
+
+OUTPUT "Enter the number of items:"
+INPUT numberOfItems
+
+OUTPUT "Enter the price per item:"
+INPUT pricePerItem
+
+SET subtotal = numberOfItems * pricePerItem
+SET salesTax = subtotal * 0.08
+SET total = subtotal + salesTax
+
+OUTPUT "Subtotal: $", subtotal
+OUTPUT "Sales tax: $", salesTax
+OUTPUT "Total: $", total

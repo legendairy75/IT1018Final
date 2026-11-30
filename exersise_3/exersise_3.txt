@@ -1,0 +1,34 @@
+DECLARE INTEGER numberOfStudents
+DECLARE REAL studentScore
+DECLARE REAL totalScore
+DECLARE REAL averageScore
+DECLARE INTEGER studentsAtLeast90
+DECLARE INTEGER studentNumber
+
+SET totalScore = 0
+SET studentsAtLeast90 = 0
+
+OUTPUT "Enter the number of students:"
+INPUT numberOfStudents
+
+FOR studentNumber = 1 TO numberOfStudents
+    OUTPUT "Enter score for student ", studentNumber
+    INPUT studentScore
+
+    SET totalScore = totalScore + studentScore
+
+    IF studentScore >= 90 THEN
+        SET studentsAtLeast90 = studentsAtLeast90 + 1
+    END IF
+END FOR
+
+IF numberOfStudents > 0 THEN
+    SET averageScore = totalScore / numberOfStudents
+
+    OUTPUT "Class average: ", averageScore
+    OUTPUT "Students scoring 90 or above: ", studentsAtLeast90
+ELSE
+    OUTPUT "No students were entered."
+    OUTPUT "Average cannot be calculated."
+    OUTPUT "Students scoring 90 or above: 0"
+END IF

@@ -1,0 +1,25 @@
+DECLARE REAL gpa
+DECLARE INTEGER satScore
+DECLARE INTEGER actScore
+DECLARE BOOLEAN qualifies
+
+OUTPUT "Enter the student's GPA:"
+INPUT gpa
+
+OUTPUT "Enter the student's SAT score (enter 0 if not taken):"
+INPUT satScore
+
+OUTPUT "Enter the student's ACT score (enter 0 if not taken):"
+INPUT actScore
+
+SET qualifies = (gpa >= 3.5) AND ((satScore >= 1200) OR (actScore >= 25))
+
+OUTPUT "GPA: ", gpa
+OUTPUT "SAT Score: ", satScore
+OUTPUT "ACT Score: ", actScore
+
+IF qualifies = TRUE
+    OUTPUT "The student qualifies for the scholarship."
+ELSE
+    OUTPUT "The student does not qualify for the scholarship."
+END IF
