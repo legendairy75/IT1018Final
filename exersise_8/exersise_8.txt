@@ -17,7 +17,7 @@ INPUT phrase
 // Count characters excluding spaces
 FOR counter = 1 TO LENGTH(phrase)
 
-    IF phrase[counter] <> " " THEN
+    IF phrase[counter] != " " THEN
         characterCount = characterCount + 1
     END IF
 
